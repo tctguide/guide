@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCT 시험 안내</title>
+<style>
+/* 기본 스타일 */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  padding: 20px;
+  color: #d4001c; /* LG 빨간색 계열 */
+}
+
+.section {
+  background: white;
+  margin: 15px;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* 헤더 스타일 */
+.header {
+  font-size: 18px;
+  font-weight: bold;
+  color: #d4001c;
+  margin-bottom: 10px;
+}
+
+/* 시험 일정 달력 스타일 */
+.schedule {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.subject-select {
+  margin-bottom: 10px;
+}
+
+/* 체크리스트 */
+input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.progress {
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #d4001c;
+  border-radius: 10px;
+}
+
+/* 과목별 유의사항 테이블 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table, th, td {
+  border: 1px solid #ccc;
+}
+
+th, td {
+  text-align: center;
+  padding: 8px;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+/* 문의 이메일 */
+.contact {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+
+<h1>📘 TCT 시험 안내</h1>
+
+<!-- 시험 일정 -->
+<div class="section">
+  <div class="header">📅 시험 일정</div>
+  <div class="content">
+    <div class="subject-select">
+      과목 선택:
+      <select id="subjectSelect" onchange="updateSchedule()">
+        <option value="a">과목 A</option>
+        <option value="b">과목 B</option>
+        <option value="c">과목 C</option>
+      </select>
+    </div>
+    <div class="schedule" id="scheduleDisplay">
+      <!-- 일정 표시 -->
+      2026년 4월 10일 오전 10시
+    </div>
+  </div>
+</div>
+
+<!-- 시험 전 체크리스트 -->
+<div class="section">
+  <div class="header">✅ 시험 전 체크리스트</div>
+  <div class="content">
+    <label><input type="checkbox"> 수험표</label><br>
+    <label><input type="checkbox"> 신분증</label><br>
+    <label><input type="checkbox"> 필기도구</label><br>
+    <label><input type="checkbox"> 시계</label><br>
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+    <p id="percent">0% 완료</p>
+  </div>
+</div>
+
+<!-- 시험 응시 안내 -->
+<div class="section">
+  <div class="header">📝 시험 응시 안내</div>
+  <div class="content">
+    (내용은 추후 제공 예정)
+  </div>
+</div>
+
+<!-- 부정행위 및 주의사항 -->
+<div class="section">
+  <div class="header">⚠️ 부정행위 및 주의사항</div>
+  <div class="content">
+    <ul>
+      <li>Zoom 연결된 스마트폰 외 스마트 기기 소지 불가 (적발 시 사용 여부와 무관하게 부정행위 처리)</li>
+      <li>인터넷 검색 허용 과목은 클라우드 내부에서만 검색 가능</li>
+      <li>시험 중 과목별 허용 범위 외 자료 탐색 시 부정행위 처리</li>
+      <li>시험 화면 캡처, 타인과 의사소통하여 도움 받는 행위 부정행위 처리</li>
+      <li>모니터 1개 화면만 사용, 불가피 시 감독관 승인 후 듀얼 모니터 사용 가능</li>
+      <li>사내 시스템, 메일, 유사 생성형 AI 서비스 사용 부정행위 처리</li>
+      <li>관제 사각지대에서 시선 지속 고정 시 감독관 경고, 반복 시 부정행위 처리</li>
+      <li>부정행위 적발 시 0점 처리, 사안에 따라 추가 인사 조치 가능</li>
+      <li>응시 중 부정행위 의심 경고가 없더라도 사후 감사 시 발견 시 부정행위 처리</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 과목별 유의사항 -->
+<div class="section">
+  <div class="header">📚 과목별 유의사항</div>
+  <div class="content">
+    <table>
+      <tr>
+        <th>과목</th>
+        <th>인터넷 사용</th>
+        <th>참고자료 사용</th>
+      </tr>
+      <tr>
+        <td>A</td>
+        <td>✅</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <td>B</td>
+        <td>❌</td>
+        <td>✅</td>
+      </tr>
+      <tr>
+        <td>C</td>
+        <td>✅</td>
+        <td>✅</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- 문의처 -->
+<div class="section">
+  <div class="header">📧 문의</div>
+  <div class="content contact">
+    이메일: <a href="mailto:sohyeon3197@naver.com">sohyeon3197@naver.com</a>
+  </div>
+</div>
+
+<script>
+// 체크리스트 진행률
+const checkboxes = document.querySelectorAll("input[type=checkbox]");
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+
+checkboxes.forEach(box => {
+  box.addEventListener("change", () => {
+    const checked = document.querySelectorAll("input[type=checkbox]:checked").length;
+    const total = checkboxes.length;
+    const progress = Math.round((checked / total) * 100);
+
+    bar.style.width = progress + "%";
+    percent.innerText = progress + "% 완료";
+  });
+});
+
+// 시험 일정 과목 선택
+const schedules = {
+  a: "2026년 4월 10일 오전 10시 - 과목 A",
+  b: "2026년 4월 11일 오후 2시 - 과목 B",
+  c: "2026년 4월 12일 오전 9시 - 과목 C"
+};
+
+function updateSchedule() {
+  const sel = document.getElementById("subjectSelect").value;
+  document.getElementById("scheduleDisplay").innerText = schedules[sel];
+}
+</script>
+
+</body>
+</html> 
